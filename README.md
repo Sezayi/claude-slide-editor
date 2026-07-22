@@ -1,4 +1,4 @@
-# Slide Editor — a Claude Code skill for editable HTML decks
+# Slide Editor: a Claude Code skill for editable HTML decks
 
 Turn any self-contained HTML presentation into a **Google Slides-style editable deck** — no build step, no dependencies, one file. Built and battle-tested on real client decks at [Perpetuum.agency](https://perpetuum.agency).
 
