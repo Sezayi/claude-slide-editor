@@ -1,0 +1,77 @@
+<!-- Slide editor chrome — inject just before </body>, after the #deck container -->
+<div class="hint">scroll · ← → · ✎ to edit</div>
+
+<div class="topbar" id="topbar">
+  <div class="grp">
+    <button data-act="bold" title="Bold (select text first)"><b>B</b></button>
+    <button data-act="italic" title="Italic"><i>I</i></button>
+    <button data-act="underline" title="Underline"><u>U</u></button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp" id="swatches" title="Color"></div>
+  <input type="color" id="cpick" title="Custom color — pick any color for selected text or blocks">
+  <input type="color" id="bgpick" title="Slide background — colors the current slide">
+  <div class="sep"></div>
+  <div class="grp">
+    <select id="fontpick" title="Font — applies to selected text or blocks"></select>
+    <button data-act="smaller" title="Smaller text">A−</button>
+    <button data-act="bigger" title="Bigger text">A+</button>
+    <button data-act="alignL" title="Align left">⯇</button>
+    <button data-act="alignC" title="Align center">☰</button>
+    <button data-act="alignR" title="Align right">⯈</button>
+    <button data-act="list" title="Bullet list">••</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button data-act="textbox" title="Add text box">＋T</button>
+    <button data-act="image" title="Insert image (or drag-drop / paste)">🖼</button>
+    <button data-act="replaceimg" title="Replace selected image">🔁</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button data-act="shape-rect" title="Rectangle">▢</button>
+    <button data-act="shape-ellipse" title="Ellipse">◯</button>
+    <button data-act="shape-line" title="Line">─</button>
+    <button data-act="shape-arrow" title="Arrow">→</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button data-act="oal" title="Align left (of selection / slide)"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1.5 1v12" stroke="currentColor" stroke-width="1.5"/><rect x="3.5" y="3" width="9" height="3" fill="currentColor"/><rect x="3.5" y="8" width="5.5" height="3" fill="currentColor"/></svg></button>
+    <button data-act="oac" title="Align horizontal center"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="3" width="10" height="3" fill="currentColor"/><rect x="4" y="8" width="6" height="3" fill="currentColor"/></svg></button>
+    <button data-act="oar" title="Align right"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M12.5 1v12" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="3" width="9" height="3" fill="currentColor"/><rect x="5" y="8" width="5.5" height="3" fill="currentColor"/></svg></button>
+    <button data-act="oat" title="Align top"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 1.5h12" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3.5" width="3" height="9" fill="currentColor"/><rect x="8" y="3.5" width="3" height="5.5" fill="currentColor"/></svg></button>
+    <button data-act="oam" title="Align vertical middle"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="2" width="3" height="10" fill="currentColor"/><rect x="8" y="4" width="3" height="6" fill="currentColor"/></svg></button>
+    <button data-act="oab" title="Align bottom"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 12.5h12" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="1.5" width="3" height="9" fill="currentColor"/><rect x="8" y="5" width="3" height="5.5" fill="currentColor"/></svg></button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button data-act="tofront" title="Bring to front">⤒</button>
+    <button data-act="toback" title="Send to back">⤓</button>
+    <button data-act="dupblock" title="Duplicate selected block">⧉</button>
+    <button data-act="delblock" title="Delete selected block">🗑</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button data-act="undo" title="Undo">↺</button>
+    <button data-act="redo" title="Redo">↻</button>
+  </div>
+  <div class="sep"></div>
+  <span class="lblx">Slide</span>
+  <div class="grp">
+    <button data-act="newslide" title="New slide after this one">＋</button>
+    <button data-act="dupslide" title="Duplicate slide">⧉</button>
+    <button data-act="upslide" title="Move slide up">↑</button>
+    <button data-act="downslide" title="Move slide down">↓</button>
+    <button data-act="delslide" class="warn" title="Delete slide (click twice)">✕</button>
+  </div>
+  <div class="sep"></div>
+  <button data-act="save" title="Save deck to file — downloads the updated index.html">💾</button>
+  <button data-act="reset" class="warn" title="Reset deck to original (click twice)">⟲</button>
+  <button data-act="done" title="Done editing" style="width:auto;padding:0 12px">✓ Done</button>
+</div>
+<div class="navrail" id="navrail"></div>
+<button class="editfab" id="editfab" title="Edit slides (E)">✎</button>
+<input type="file" id="imgpick" accept="image/*" style="display:none">
+<div class="guide gv" id="gv"></div>
+<div class="guide gh" id="gh"></div>
+<div class="toast" id="toast"></div>

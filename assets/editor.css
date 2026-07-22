@@ -1,0 +1,93 @@
+/* ---------- slide editor chrome v2 — Perpetuum style, minimal, sharp corners ----------
+   The chrome is Perpetuum-branded by default (it's Sezayi's tool; the deck
+   stays client-branded). No rounded corners anywhere in the chrome.
+   Override --ed-* per deck only if a client insists. */
+:root {
+  --ed-primary: #1d0360;   /* Perpetuum deep purple */
+  --ed-active: #3900b5;    /* Perpetuum purple — armed/active states */
+  --ed-accent: #8a68e8;    /* mark accent — selection, highlights */
+  --ed-soft: #f3f0fe;      /* light purple tint — hover */
+  --ed-warn: #b3261e;      /* destructive */
+  --ed-warn-soft: #fbeaea;
+  --ed-line: rgba(29, 3, 96, .08);
+  --ed-font: "Inter", system-ui, sans-serif;
+}
+
+.hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); font-size: .72rem; color: rgba(255,255,255,.4); z-index: 50; font-family: var(--ed-font); letter-spacing: .08em; }
+
+.editfab { position: fixed; right: 22px; bottom: 22px; z-index: 70; width: 48px; height: 48px; border: none; background: var(--ed-primary); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 6px 24px rgba(29,3,96,.28); transition: transform .12s, background .12s; }
+.editfab:hover { transform: scale(1.06); }
+body.editing .editfab { background: var(--ed-accent); }
+
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; display: none; align-items: center; justify-content: center; gap: 3px; background: rgba(255,255,255,.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ed-line); padding: 8px 16px; box-shadow: 0 6px 24px rgba(29,3,96,.08); flex-wrap: wrap; }
+body.editing .topbar { display: flex; }
+.topbar button { border: none; background: transparent; font-family: var(--ed-font); font-weight: 600; font-size: .82rem; color: var(--ed-primary); width: 30px; height: 30px; cursor: pointer; display: grid; place-items: center; }
+.topbar button:hover { background: var(--ed-soft); }
+.topbar button.warn:hover { background: var(--ed-warn-soft); color: var(--ed-warn); }
+.topbar button.armed { background: var(--ed-active); color: #fff; }
+.topbar .sep { width: 1px; height: 20px; background: var(--ed-line); margin: 0 3px; }
+.topbar .swatch { width: 15px; height: 15px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1); cursor: pointer; padding: 0; }
+.topbar .swatch:hover { transform: scale(1.2); }
+.topbar #cpick, .topbar #bgpick { width: 20px; height: 20px; padding: 0; border: 1px solid var(--ed-line); background: none; cursor: pointer; margin-left: 2px; }
+.topbar #cpick::-webkit-color-swatch-wrapper, .topbar #bgpick::-webkit-color-swatch-wrapper { padding: 2px; }
+.topbar #cpick::-webkit-color-swatch, .topbar #bgpick::-webkit-color-swatch { border: none; }
+.topbar #bgpick { border-bottom: 3px solid var(--ed-accent); }
+.topbar #fontpick { height: 24px; max-width: 110px; border: 1px solid var(--ed-line); background: #fff; color: var(--ed-primary); font-family: var(--ed-font); font-size: .7rem; padding: 0 4px; cursor: pointer; margin-right: 2px; }
+.topbar .grp { display: flex; align-items: center; gap: 2px; }
+.topbar .lblx { font-family: var(--ed-font); font-weight: 600; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(29,3,96,.45); margin: 0 2px 0 6px; }
+
+.navrail { position: fixed; left: 10px; top: 58px; z-index: 65; display: none; flex-direction: column; gap: 4px; max-height: calc(100vh - 78px); overflow-y: auto; opacity: .45; transition: opacity .15s; }
+.navrail:hover { opacity: 1; }
+body.editing .navrail { display: flex; }
+.navrail .chip { display: flex; align-items: center; justify-content: center; gap: 0; border: 1px solid var(--ed-line); background: rgba(255,255,255,.85); width: 20px; height: 20px; padding: 0; font-family: var(--ed-font); font-weight: 500; font-size: .6rem; color: var(--ed-primary); cursor: pointer; text-align: left; }
+.navrail .chip .n { font-weight: 700; color: var(--ed-accent); }
+.navrail .chip span.t { display: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.navrail .chip:hover { width: auto; max-width: 170px; padding: 0 8px; gap: 6px; justify-content: flex-start; }
+.navrail .chip:hover span.t { display: inline; }
+.navrail .chip.cur { background: var(--ed-primary); border-color: var(--ed-primary); color: #fff; }
+.navrail .chip.cur .n { color: var(--ed-accent); }
+
+body.editing .slide * { cursor: default; }
+body.editing .hint { display: none; }
+.hov { outline: 1.5px dashed rgba(138,104,232,.65); outline-offset: 4px; }
+.sel { outline: 2px solid var(--ed-accent) !important; outline-offset: 4px; cursor: grab !important; }
+.sel * { cursor: grab !important; }
+[contenteditable="true"], [contenteditable="true"] * { cursor: text !important; }
+[contenteditable="true"] { outline: none !important; box-shadow: 0 0 0 2px var(--ed-accent); background: rgba(255,255,255,.7); }
+/* PER DECK: on dark slides/cards give editable text a translucent bg instead, e.g.
+   .dark-slide [contenteditable="true"] { background: rgba(255,255,255,.1); } */
+
+/* --- resize handles --- */
+.ed-handle { position: absolute; width: 11px; height: 11px; background: #fff; border: 1.5px solid var(--ed-accent); z-index: 30; touch-action: none; }
+.ed-nw { left: -6px; top: -6px; cursor: nwse-resize; }
+.ed-n  { left: calc(50% - 6px); top: -6px; cursor: ns-resize; }
+.ed-ne { right: -6px; top: -6px; cursor: nesw-resize; }
+.ed-e  { right: -6px; top: calc(50% - 6px); cursor: ew-resize; }
+.ed-se { right: -6px; bottom: -6px; cursor: nwse-resize; }
+.ed-s  { left: calc(50% - 6px); bottom: -6px; cursor: ns-resize; }
+.ed-sw { left: -6px; bottom: -6px; cursor: nesw-resize; }
+.ed-w  { left: -6px; top: calc(50% - 6px); cursor: ew-resize; }
+
+/* --- shapes (fill via currentColor so the swatches recolor them) --- */
+.shape { position: absolute; z-index: 5; width: 220px; height: 140px; }
+.shape-rect { background: currentColor; }
+.shape-ellipse { background: currentColor; border-radius: 50%; width: 170px; height: 170px; }
+.shape-line { background: currentColor; width: 240px; height: 4px; }
+.shape-arrow { background: currentColor; width: 240px; height: 4px; }
+.shape-arrow::after { content: ""; position: absolute; right: -2px; top: 50%; transform: translateY(-50%); border: 8px solid transparent; border-left: 13px solid currentColor; }
+
+/* --- snap guides --- */
+.guide { position: fixed; display: none; background: var(--ed-accent); z-index: 60; pointer-events: none; }
+.guide.gv { width: 1px; top: 0; bottom: 0; }
+.guide.gh { height: 1px; left: 0; right: 0; }
+
+.tbox { position: absolute; z-index: 5; min-width: 12ch; max-width: 48ch; padding: 1.2vh 1vw; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.imgbox { position: absolute; z-index: 5; width: 28vw; }
+.imgbox img { width: 100%; display: block; }
+
+.toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 80; background: var(--ed-primary); color: #fff; font-family: var(--ed-font); font-weight: 500; font-size: .78rem; padding: 8px 16px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+
+/* Add inside the deck's @media print block: */
+/* .hint, .topbar, .editfab, .navrail, .toast, .guide, .ed-handle { display: none !important; }
+   .sel, .hov { outline: none !important; } */
